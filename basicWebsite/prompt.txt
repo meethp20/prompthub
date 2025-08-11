@@ -1,0 +1,306 @@
+# Next.js App Router Website Generation Prompt
+
+Generate a complete Next.js website using App Router with TypeScript and the following specifications:
+
+## Project Structure Requirements
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── Navbar.tsx
+│   │   ├── Hero.tsx
+│   │   ├── About.tsx
+│   │   ├── Services.tsx
+│   │   ├── Contact.tsx
+│   │   └── Footer.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── lib/
+│   ├── utils.ts
+│   └── constants.ts
+└── types/
+    └── index.ts
+```
+
+## Technical Requirements
+
+### Framework & Libraries
+- **Next.js 14+** with App Router
+- **TypeScript** for type safety
+- **Tailwind CSS** for styling
+- **Framer Motion** for subtle animations
+- **Lucide React** for icons
+- **clsx** for conditional classes
+
+### Component Architecture
+- All components in `src/app/components/` as `.tsx` files
+- Functional components with proper TypeScript interfaces
+- Export components as default exports
+- Use `'use client'` directive only when needed (for interactions/animations)
+- Proper prop interfaces for easy modification
+
+## Design Specifications
+
+### Color Scheme & Theming System
+Create a comprehensive theming system in `globals.css`:
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Colors - Easily customizable */
+    --brand-primary: 34 197 94;     /* Emerald-500 equivalent */
+    --brand-secondary: 99 102 241;  /* Indigo-500 equivalent */
+    --brand-accent: 245 158 11;     /* Amber-500 equivalent */
+    
+    /* Semantic Colors */
+    --background: 255 255 255;
+    --foreground: 15 23 42;         /* Slate-900 */
+    --muted: 248 250 252;           /* Slate-50 */
+    --muted-foreground: 100 116 139; /* Slate-500 */
+    --border: 226 232 240;          /* Slate-200 */
+    --input: 226 232 240;
+    --ring: 34 197 94;              /* Focus ring */
+    
+    /* Component-specific */
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+  }
+  
+  .dark {
+    --background: 2 6 23;           /* Slate-950 */
+    --foreground: 248 250 252;      /* Slate-50 */
+    --muted: 15 23 42;              /* Slate-900 */
+    --muted-foreground: 148 163 184; /* Slate-400 */
+    --border: 30 41 59;             /* Slate-800 */
+    --input: 30 41 59;
+    --ring: 34 197 94;
+    
+    --card: 15 23 42;               /* Slate-900 */
+    --card-foreground: 248 250 252; /* Slate-50 */
+    --popover: 15 23 42;
+    --popover-foreground: 248 250 252;
+  }
+}
+
+/* Custom Tailwind classes for easy theming */
+@layer components {
+  .brand-primary {
+    @apply bg-[rgb(var(--brand-primary))] text-white;
+  }
+  
+  .brand-primary-text {
+    @apply text-[rgb(var(--brand-primary))];
+  }
+  
+  .card-elevated {
+    @apply bg-[rgb(var(--card))] border border-[rgb(var(--border))] rounded-lg shadow-sm;
+  }
+}
+```
+
+**Color Philosophy:**
+- **No typical AI colors**: Avoid bright blues (#3B82F6), generic purples (#8B5CF6)
+- Use sophisticated palettes: Deep forest greens, warm earth tones, or elegant monochromes
+- All colors use RGB space for easy customization
+- Support both light and dark modes
+
+## Component Requirements
+
+### 1. Navbar Component (`Navbar.tsx`)
+```typescript
+// Requirements for Navbar:
+- Sticky positioning with backdrop blur
+- Transparent background that changes on scroll
+- Mobile hamburger menu with smooth animations
+- Logo component (easily replaceable)
+- Navigation links array for easy modification
+- Smooth scroll to sections
+- TypeScript interfaces for all props
+```
+
+### 2. Hero Component (`Hero.tsx`)
+```typescript
+// Requirements for Hero:
+- Full viewport height option
+- Easily replaceable content structure:
+  * Main headline: "Your Compelling Headline Goes Here"
+  * Subheading: "Replace this with your powerful subheading"
+  * Primary CTA: "Get Started"
+  * Secondary CTA: "Learn More"
+- Background gradient/pattern (customizable)
+- Framer Motion animations (fade-in, slide-up)
+- Responsive typography scaling
+```
+
+### 3. Services Component (`Services.tsx`)
+```typescript
+// Requirements for Services:
+- Grid layout (responsive: 1->2->3 columns)
+- Service cards with:
+  * Icon (Lucide React)
+  * Title
+  * Description
+  * Optional CTA link
+- Hover animations
+- Easy to add/remove services via data array
+```
+
+## Change-Friendly Code Structure
+
+### 1. Constants File (`lib/constants.ts`)
+```typescript
+// All easily changeable content in one place:
+export const SITE_CONFIG = {
+  name: "Your Company Name",
+  description: "Your company description",
+  url: "https://yoursite.com",
+}
+
+export const NAVIGATION = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  // ... easily modifiable
+]
+
+export const SERVICES = [
+  {
+    icon: "Zap",
+    title: "Fast Performance",
+    description: "Lightning fast loading times",
+  },
+  // ... easily modifiable
+]
+```
+
+### 2. Utility Functions (`lib/utils.ts`)
+```typescript
+// Helpful utilities for easy modifications:
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+export function scrollToSection(elementId: string) {
+  // Smooth scroll implementation
+}
+```
+
+### 3. Type Definitions (`types/index.ts`)
+```typescript
+// Clear interfaces for all components:
+export interface NavItem {
+  name: string;
+  href: string;
+  icon?: string;
+}
+
+export interface ServiceCard {
+  icon: string;
+  title: string;
+  description: string;
+  href?: string;
+}
+```
+
+## Motion & Animation Guidelines
+
+### Framer Motion Implementation:
+- **Subtle, professional animations only**
+- Use `motion` components with these patterns:
+  * `initial={{ opacity: 0, y: 20 }}`
+  * `animate={{ opacity: 1, y: 0 }}`
+  * `transition={{ duration: 0.6, ease: "easeOut" }}`
+- Scroll-triggered animations with `useInView`
+- Stagger effects for service cards
+- Page transitions with `AnimatePresence`
+
+### Performance Considerations:
+- Lazy load animations
+- Use `will-change` sparingly
+- Optimize for mobile performance
+
+## Developer Experience Requirements
+
+### 1. Easy Customization Points:
+- **Colors**: Change RGB values in CSS custom properties
+- **Content**: Update constants file
+- **Layout**: Modify component props and configurations
+- **Typography**: Use Tailwind's font system
+- **Spacing**: Consistent spacing scale
+
+### 2. Code Quality:
+- Comprehensive TypeScript interfaces
+- Clear prop documentation with JSDoc comments
+- Consistent naming conventions
+- Modular, reusable components
+- Error boundaries where appropriate
+
+### 3. Documentation:
+Include inline comments for:
+- Component customization points
+- Color system usage
+- Animation configuration
+- Content replacement instructions
+
+## Responsive Design Requirements
+
+### Breakpoint Strategy:
+- **Mobile First**: Base styles for mobile
+- **sm (640px)**: Small tablets
+- **md (768px)**: Tablets
+- **lg (1024px)**: Small desktops
+- **xl (1280px)**: Large desktops
+- **2xl (1536px)**: Extra large screens
+
+### Layout Patterns:
+- Flexible grid systems
+- Responsive typography (text-sm -> text-base -> text-lg)
+- Adaptive spacing (p-4 -> p-6 -> p-8)
+- Smart image handling with Next.js Image
+
+## Production Readiness
+
+### Performance Optimizations:
+- Next.js Image optimization
+- Proper lazy loading
+- Bundle size optimization
+- SEO meta tags
+- Structured data markup
+
+### Accessibility:
+- Semantic HTML
+- ARIA labels where needed
+- Keyboard navigation
+- Focus management
+- Color contrast compliance
+
+## Deliverables Required:
+
+1. **Complete file structure** with all components
+2. **tailwind.config.js** with custom color extensions
+3. **package.json** with all dependencies
+4. **README.md** with:
+   - Setup instructions
+   - Customization guide
+   - Color system documentation
+   - Component usage examples
+
+## Final Notes:
+
+- **Prioritize maintainability** over complexity
+- **Make everything configurable** through props or constants
+- **Use consistent patterns** across all components
+- **Optimize for developer experience** - easy to read, easy to modify
+- **Ensure production readiness** - no console errors, proper error handling
+
+The generated code should be something a developer can immediately use, easily understand, and confidently modify without breaking the design system.

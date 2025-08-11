@@ -1,0 +1,110 @@
+Prompt:
+*"Create a fully responsive, cinematic parallax scrolling website in Next.js (App Router) using TypeScript and TailwindCSS for all styling (no vanilla CSS or inline styles). Use GSAP (ScrollTrigger) and Locomotive Scroll for buttery-smooth animations and inertia scrolling. The site should be inspired by Apple’s product pages, with a luxury minimalist aesthetic and optimised performance.
+
+Production Requirements:
+
+Code must be production-ready with zero ESLint errors and zero TypeScript errors.
+
+Follow Next.js best practices for file structure, imports, and optimisations.
+
+All components should be accessible (WCAG compliant) and SEO-friendly.
+
+Project Structure Requirements:
+
+All reusable UI pieces must be placed in src/app/components/ as separate, reusable Next.js components.
+
+Pages should import these components instead of having large inline JSX.
+
+Use semantic HTML inside components.
+
+Maintain a clean, modular architecture for easy reusability.
+
+Site Sections (with placeholders for later editing):
+
+Sticky Navigation Bar
+
+Placeholder logo: {{LOGO_TEXT}}
+
+Navigation links: {{NAV_LINKS}}
+
+Smooth scroll to sections.
+
+Hero Section
+
+Full viewport height.
+
+Large headline: {{BIG_HEADLINE}}.
+
+Subheadline: {{TAGLINE_TEXT}}.
+
+Cinematic background image: {{HERO_IMAGE_URL}}.
+
+Parallax text and background movement on scroll.
+
+Product / Feature Sections
+
+Each section with:
+
+Title: {{SECTION_TITLE}}
+
+Description: {{SECTION_DESCRIPTION}}
+
+Image: {{SECTION_IMAGE_URL}}
+
+Foreground/background parallax with different speeds.
+
+Scroll-triggered fade-ins and scale animations.
+
+Split Layout Storytelling
+
+Left: text ({{STORY_TITLE}}, {{STORY_DESCRIPTION}}).
+
+Right: image/video: {{STORY_MEDIA_URL}}.
+
+Slower parallax background layer.
+
+Full-Width Parallax Banner
+
+Background: {{BANNER_IMAGE_URL}}.
+
+Overlay CTA: {{CTA_TEXT}}.
+
+Button: {{CTA_BUTTON_TEXT}}.
+
+Gallery / Portfolio
+
+Grid layout with images: {{GALLERY_IMAGE_URL}}.
+
+Titles: {{GALLERY_ITEM_TITLE}}.
+
+Hover zoom + shadow animations.
+
+Final Call-to-Action
+
+Headline: {{FINAL_HEADLINE}}.
+
+Subtext: {{FINAL_SUBTEXT}}.
+
+Button: {{FINAL_BUTTON_TEXT}}.
+
+Footer
+
+Company name: {{COMPANY_NAME}}.
+
+Copyright: {{COPYRIGHT_TEXT}}.
+
+Social links: {{SOCIAL_LINKS}}.
+
+Design & Animation Requirements:
+
+TailwindCSS everywhere.
+
+Minimalist, high-end design with placeholder palette: {{COLOR_1}}, {{COLOR_2}}, {{COLOR_3}}.
+
+GSAP for fade, scale, and parallax animations.
+
+Locomotive Scroll for smooth inertia scrolling.
+
+Fully responsive for mobile, tablet, and desktop.
+
+Semantic HTML and WCAG accessibility compliance."*

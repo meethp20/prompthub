@@ -1,0 +1,436 @@
+# Dashboard Analytics Website Generation Prompt
+
+Generate a comprehensive analytics dashboard using Next.js 14+ with App Router, TypeScript, and modern design patterns.
+
+## Project Structure Requirements
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── dashboard/
+│   │   │   ├── Sidebar.tsx
+│   │   │   ├── Header.tsx
+│   │   │   ├── StatsCards.tsx
+│   │   │   ├── ChartSection.tsx
+│   │   │   ├── DataTable.tsx
+│   │   │   ├── ActivityFeed.tsx
+│   │   │   └── KPIWidget.tsx
+│   │   ├── charts/
+│   │   │   ├── LineChart.tsx
+│   │   │   ├── BarChart.tsx
+│   │   │   ├── PieChart.tsx
+│   │   │   ├── AreaChart.tsx
+│   │   │   └── DonutChart.tsx
+│   │   ├── ui/
+│   │   │   ├── Card.tsx
+│   │   │   ├── Button.tsx
+│   │   │   ├── Badge.tsx
+│   │   │   ├── Select.tsx
+│   │   │   ├── DatePicker.tsx
+│   │   │   └── Modal.tsx
+│   │   └── layout/
+│   │       ├── DashboardLayout.tsx
+│   │       └── MobileMenu.tsx
+│   ├── dashboard/
+│   │   ├── analytics/
+│   │   │   └── page.tsx
+│   │   ├── reports/
+│   │   │   └── page.tsx
+│   │   ├── settings/
+│   │   │   └── page.tsx
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── lib/
+│   ├── utils.ts
+│   ├── constants.ts
+│   ├── data.ts
+│   └── types.ts
+└── hooks/
+    ├── useLocalStorage.ts
+    ├── useDebounce.ts
+    └── useChartData.ts
+```
+
+## Technical Stack Requirements
+
+### Core Technologies
+- **Next.js 14+** with App Router
+- **TypeScript** for type safety
+- **Tailwind CSS** for styling
+- **Recharts** for data visualization
+- **Framer Motion** for smooth animations
+- **Lucide React** for icons
+- **Date-fns** for date manipulation
+- **Zustand** or **React Context** for state management
+
+### Additional Libraries
+- **clsx** for conditional classes
+- **react-hook-form** for forms
+- **zod** for validation
+- **@tanstack/react-table** for advanced tables
+
+## Design System & Theming
+
+### Color Palette (Professional Dashboard Theme)
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dashboard Brand Colors */
+    --primary: 236 72 153;          /* Pink-500 for accents */
+    --primary-dark: 219 39 119;     /* Pink-600 */
+    --secondary: 99 102 241;        /* Indigo-500 */
+    --accent: 34 197 94;            /* Emerald-500 for success */
+    --warning: 245 158 11;          /* Amber-500 */
+    --danger: 239 68 68;            /* Red-500 */
+    
+    /* Dashboard UI Colors */
+    --background: 249 250 251;      /* Gray-50 */
+    --surface: 255 255 255;         /* White */
+    --surface-hover: 243 244 246;   /* Gray-100 */
+    --border: 229 231 235;          /* Gray-200 */
+    --border-strong: 209 213 219;   /* Gray-300 */
+    
+    /* Text Colors */
+    --text-primary: 17 24 39;       /* Gray-900 */
+    --text-secondary: 75 85 99;     /* Gray-600 */
+    --text-muted: 107 114 128;      /* Gray-500 */
+    --text-light: 156 163 175;      /* Gray-400 */
+    
+    /* Sidebar Colors */
+    --sidebar-bg: 15 23 42;         /* Slate-900 */
+    --sidebar-item: 148 163 184;    /* Slate-400 */
+    --sidebar-item-active: 255 255 255;
+    --sidebar-item-hover: 30 41 59; /* Slate-800 */
+  }
+  
+  .dark {
+    --background: 3 7 18;           /* Gray-950 */
+    --surface: 17 24 39;            /* Gray-900 */
+    --surface-hover: 31 41 55;      /* Gray-800 */
+    --border: 55 65 81;             /* Gray-700 */
+    --border-strong: 75 85 99;      /* Gray-600 */
+    
+    --text-primary: 249 250 251;    /* Gray-50 */
+    --text-secondary: 209 213 219;  /* Gray-300 */
+    --text-muted: 156 163 175;      /* Gray-400 */
+    --text-light: 107 114 128;      /* Gray-500 */
+    
+    --sidebar-bg: 3 7 18;           /* Gray-950 */
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-[rgb(var(--surface))] border border-[rgb(var(--border))] rounded-xl shadow-sm;
+  }
+  
+  .stat-card {
+    @apply dashboard-card p-6 hover:shadow-md transition-all duration-200;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150;
+  }
+  
+  .chart-container {
+    @apply w-full h-80 p-4;
+  }
+}
+```
+
+## Dashboard Layout Requirements
+
+### 1. Sidebar Navigation (`Sidebar.tsx`)
+```typescript
+// Features Required:
+- Collapsible sidebar (desktop) with smooth animations
+- Fixed position with proper z-index layering
+- Navigation sections:
+  * Dashboard Overview
+  * Analytics
+  * Reports
+  * User Management
+  * Settings
+- Active state indicators
+- User profile section at bottom
+- Logo at top
+- Mobile-responsive (drawer on mobile)
+- Icons from Lucide React for each menu item
+```
+
+### 2. Header Component (`Header.tsx`)
+```typescript
+// Features Required:
+- Breadcrumb navigation
+- Search functionality (with debounced input)
+- Notifications dropdown with badge
+- User profile dropdown
+- Dark/Light mode toggle
+- Mobile hamburger menu trigger
+- Date range selector
+- Export/Download options
+```
+
+### 3. Dashboard Layout (`DashboardLayout.tsx`)
+```typescript
+// Layout Structure:
+- Sidebar (250px width, collapsible to 64px)
+- Main content area with proper spacing
+- Header (60px height, sticky)
+- Responsive grid system for widgets
+- Proper scrolling behavior
+- Loading states for data fetching
+```
+
+## Dashboard Components
+
+### 1. Stats Cards (`StatsCards.tsx`)
+```typescript
+// Requirements:
+- 4-card grid layout (responsive: 1->2->4 columns)
+- Each card shows:
+  * Primary metric (large number)
+  * Percentage change (with color coding)
+  * Trend indicator (arrow up/down)
+  * Mini chart/sparkline
+  * Time period label
+- Smooth hover animations
+- Loading skeleton states
+- Error handling with retry option
+```
+
+### 2. Chart Components
+```typescript
+// LineChart.tsx - Revenue Over Time
+// BarChart.tsx - Monthly Comparisons
+// PieChart.tsx - Traffic Sources
+// AreaChart.tsx - User Growth
+// DonutChart.tsx - Conversion Rates
+
+// Common Features for All Charts:
+- Responsive design
+- Customizable colors matching theme
+- Interactive tooltips
+- Legend toggle
+- Data loading states
+- Export functionality (PNG/SVG)
+- Zoom and pan capabilities
+- Animation on data updates
+```
+
+### 3. Data Table (`DataTable.tsx`)
+```typescript
+// Advanced Table Features:
+- Sorting by columns
+- Search/filtering
+- Pagination
+- Row selection with bulk actions
+- Expandable rows for details
+- Column visibility toggle
+- Responsive (horizontal scroll on mobile)
+- Export to CSV/Excel
+- Custom cell renderers
+- Loading states with skeletons
+```
+
+### 4. Activity Feed (`ActivityFeed.tsx`)
+```typescript
+// Real-time Activity Features:
+- Timeline-style layout
+- Activity types with different icons
+- Timestamps (relative time)
+- User avatars
+- Action descriptions
+- Infinite scroll or pagination
+- Real-time updates simulation
+- Filter by activity type
+```
+
+## Sample Data Structure
+
+### Mock Data (`lib/data.ts`)
+```typescript
+// Comprehensive sample data:
+export const DASHBOARD_DATA = {
+  stats: [
+    {
+      id: 'revenue',
+      title: 'Total Revenue',
+      value: '$127,890',
+      change: '+12.5%',
+      trend: 'up',
+      period: 'vs last month'
+    },
+    // ... more stats
+  ],
+  
+  chartData: {
+    revenue: [
+      { month: 'Jan', value: 45000, previous: 38000 },
+      // ... more data points
+    ],
+    userGrowth: [
+      { date: '2024-01-01', users: 12000, newUsers: 450 },
+      // ... more data points
+    ]
+  },
+  
+  tableData: [
+    {
+      id: 1,
+      customer: 'John Doe',
+      email: 'john@example.com',
+      plan: 'Pro',
+      status: 'active',
+      revenue: '$299',
+      lastActivity: '2024-01-15'
+    },
+    // ... more rows
+  ],
+  
+  activities: [
+    {
+      id: 1,
+      type: 'user_signup',
+      user: 'Sarah Wilson',
+      action: 'signed up for Pro plan',
+      timestamp: '2024-01-15T10:30:00Z',
+      avatar: '/avatars/sarah.jpg'
+    },
+    // ... more activities
+  ]
+}
+```
+
+## Interactive Features
+
+### 1. Dashboard Filters
+- Date range picker (last 7 days, 30 days, 3 months, custom)
+- Metric selector dropdown
+- Geographic filters
+- User segment filters
+- Real-time toggle
+
+### 2. User Experience Enhancements
+- Keyboard shortcuts for navigation
+- Toast notifications for actions
+- Loading states with proper skeletons
+- Error boundaries with retry mechanisms
+- Optimistic updates for better perceived performance
+- Progressive enhancement
+
+### 3. Mobile Responsiveness
+- Collapsible sidebar to drawer on mobile
+- Horizontally scrollable cards on mobile
+- Touch-friendly interactive elements
+- Simplified mobile navigation
+- Responsive chart scaling
+
+## Advanced Features
+
+### 1. State Management
+```typescript
+// Zustand store example:
+interface DashboardStore {
+  dateRange: DateRange;
+  selectedMetrics: string[];
+  sidebarCollapsed: boolean;
+  theme: 'light' | 'dark';
+  
+  // Actions
+  setDateRange: (range: DateRange) => void;
+  toggleSidebar: () => void;
+  toggleTheme: () => void;
+}
+```
+
+### 2. Custom Hooks
+```typescript
+// useChartData.ts - Data fetching and caching
+// useLocalStorage.ts - Persist user preferences
+// useDebounce.ts - Search optimization
+// useDashboardStats.ts - Stats calculations
+```
+
+### 3. Performance Optimizations
+- React.memo for expensive chart components
+- useMemo for calculated values
+- useCallback for event handlers
+- Virtual scrolling for large tables
+- Lazy loading for chart components
+- Image optimization for avatars
+
+## Page Structure
+
+### 1. Main Dashboard (`/dashboard/page.tsx`)
+- Overview stats cards
+- Revenue chart (6-month view)
+- Recent activity feed
+- Top performing content table
+- Quick action buttons
+
+### 2. Analytics Page (`/dashboard/analytics/page.tsx`)
+- Detailed traffic analytics
+- Conversion funnel
+- User behavior heatmap
+- Geographic distribution
+- Device/browser breakdown
+
+### 3. Reports Page (`/dashboard/reports/page.tsx`)
+- Scheduled reports list
+- Report builder interface
+- Export functionality
+- Report templates
+- Sharing options
+
+## Development Guidelines
+
+### 1. Code Quality
+- Comprehensive TypeScript interfaces
+- JSDoc comments for component props
+- Consistent error handling patterns
+- Unit tests for utility functions
+- Accessibility compliance (WCAG 2.1)
+
+### 2. Design Consistency
+- Consistent spacing scale (4px grid)
+- Typography hierarchy (6 levels)
+- Color usage guidelines
+- Component composition patterns
+- Animation timing standards
+
+### 3. Performance Standards
+- First Contentful Paint < 1.5s
+- Largest Contentful Paint < 2.5s
+- Cumulative Layout Shift < 0.1
+- Time to Interactive < 3s
+
+## Deliverables Required
+
+1. **Complete component library** with all dashboard elements
+2. **Responsive layout system** that works on all devices
+3. **Mock data generators** for realistic testing
+4. **Custom hooks** for common dashboard patterns
+5. **Tailwind configuration** with custom dashboard theme
+6. **TypeScript definitions** for all data structures
+7. **README documentation** with setup and customization guide
+
+## Final Requirements
+
+- **Production-ready code** with proper error handling
+- **Fully responsive** design that works on all screen sizes
+- **Accessible** components meeting WCAG guidelines
+- **Performant** with proper optimization techniques
+- **Maintainable** code structure for easy modifications
+- **Realistic sample data** that demonstrates all features
+- **Modern design** following current dashboard UI trends
+
+The generated dashboard should look professional, feel responsive, and be ready for immediate deployment while remaining easy to customize and extend.

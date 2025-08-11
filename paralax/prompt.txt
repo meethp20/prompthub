@@ -1,0 +1,27 @@
+Prompt:
+"Create a fully responsive, production-ready, world-class parallax scrolling website with smooth animations and a premium aesthetic. Use modern technologies like HTML5, CSS3, TailwindCSS, and JavaScript (or GSAP/Framer Motion). The website should include:
+
+A sticky navigation bar with smooth scrolling between sections.
+
+A hero section with large headline text saying {{BIG_HEADLINE}} over a cinematic background image {{HERO_IMAGE_URL}}.
+
+Multiple parallax sections with layered backgrounds ({{BACKGROUND_IMAGE_1}}, {{BACKGROUND_IMAGE_2}}, etc.) moving at different speeds for depth.
+
+Portfolio or product showcase cards with placeholder titles {{ITEM_TITLE}} and placeholder descriptions {{ITEM_DESCRIPTION}}.
+
+CTA section with a button saying {{CTA_TEXT}}.
+
+Footer with placeholder company name {{COMPANY_NAME}} and placeholder social links {{SOCIAL_LINKS}}.
+
+Design Requirements:
+
+Premium and minimalist style with placeholder colour palette {{COLOR_1}}, {{COLOR_2}}, {{COLOR_3}}.
+
+Subtle fade-ins, scale-up animations, and hover effects.
+
+Optimised for mobile, tablet, and desktop.
+
+Smooth scroll experience similar to high-end product landing pages.
+
+Use placeholder lorem ipsum for all non-specified text."
+
