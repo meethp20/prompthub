@@ -1,6 +1,11 @@
-this repo contains all the prompts for the creation of websites
-for fast development 
+This repo contains carefully crafted prompts for generating complete, modern websites.
+Each prompt is calibrated for speed, reusability, and production readiness to save developers valuable time.
+Optimised for fast development, these prompts reduce rework and help you start building instantly.
 
 
-the prompts are calibered in a way that would save time for the developer
+
+
+
+
+
 
